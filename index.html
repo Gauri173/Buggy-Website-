@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusQuest Pro - College Life Debug Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #64748b;
+      --success: #10b981;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --accent: #ec4899;
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: #fefefe;
+      --border: #e2e8f0;
+      --border-accent: #e0e7ff;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      min-height: 100vh;
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    .campus-wrapper {
+      min-height: 100vh;
+      position: relative;
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,119,198,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120,219,255,0.3) 0%, transparent 50%);
+    }
+
+    .app-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-section {
+      text-align: center;
+      margin-bottom: 4rem;
+      padding: 3rem 2rem;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 2rem;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .campus-logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.05em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+
+    .challenge-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.9);
+      padding: 1.5rem 2rem;
+      border-radius: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+    }
+
+    .main-challenge {
+      background: var(--bg-secondary);
+      border-radius: 2rem;
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .challenge-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 2.5rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .challenge-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .challenge-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .challenge-description {
+      font-size: 1.125rem;
+      opacity: 0.95;
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .challenge-content {
+      padding: 4rem 3rem;
+    }
+
+    .college-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .form-section {
+      background: var(--bg-card);
+      padding: 2.5rem;
+      border-radius: 1.5rem;
+      border: 1px solid var(--border-accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .form-group {
+      margin-bottom: 2rem;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 1.25rem 1.5rem;
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.8);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: inherit;
+      backdrop-filter: blur(10px);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+      background: white;
+      transform: translateY(-1px);
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+      transition: background 0.2s;
+    }
+
+    .checkbox-item:hover {
+      background: var(--bg-primary);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      padding-top: 3rem;
+      border-top: 2px solid var(--border-accent);
+      margin-top: 3rem;
+    }
+
+    .btn {
+      padding: 1.25rem 3rem;
+      border: none;
+      border-radius: 1rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      min-width: 220px;
+      justify-content: center;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .response-panel {
+      margin-top: 3rem;
+      padding: 2.5rem;
+      border-radius: 1.5rem;
+      display: none;
+      backdrop-filter: blur(20px);
+      animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .response-success {
+      background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(34,197,94,0.1));
+      border: 2px solid rgba(16,185,129,0.3);
+      color: #065f46;
+    }
+
+    .response-error {
+      background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(248,113,113,0.1));
+      border: 2px solid rgba(239,68,68,0.3);
+      color: #991b1b;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-20px) rotate(120deg); }
+      66% { transform: translateY(-10px) rotate(240deg); }
+    }
+
+    /* BUG #1: Duplicate media query with conflicting styles */
+    @media (max-width: 1024px) {
+      .college-form-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .challenge-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-container {
+        padding: 1rem;
+      }
+      
+      .challenge-content {
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    /* Mobile-specific override - BUG */
+    @media (max-width: 768px) {
+      .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="campus-wrapper">
+    <div class="app-container">
+      <!-- Hero Header -->
+      <header class="header-section">
+        <h1 class="campus-logo">CampusQuest Pro</h1>
+        <p class="hero-subtitle">
+          Realistic college life debugging challenge. Complete your semester registration 
+          form while hunting 10 subtle production-level bugs. Are you ready for campus life? 🎓
+        </p>
+      </header>
+
+      <!-- Live Stats -->
+      <div class="challenge-stats">
+        <div class="stat-card">
+          <div class="stat-number" data-total-bugs="10">🐛</div>
+          <div class="stat-label">Bugs to Find</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="campusSubmissions">0</div>
+          <div class="stat-label">Registrations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="successRate">0%</div>
+          <div class="stat-label">Success Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="avgGPA">0.00</div>
+          <div class="stat-label">Avg GPA</div>
+        </div>
+      </div>
+
+      <!-- Main Challenge Card -->
+      <main class="main-challenge">
+        <div class="challenge-header">
+          <h2 class="challenge-title">📚 Semester Registration Portal</h2>
+          <p class="challenge-description">
+            Complete your college registration. Multiple validation layers, async processing, 
+            and campus-specific requirements. Debug before you submit!
+          </p>
+        </div>
+
+        <div class="challenge-content">
+          <form class="campus-registration" id="campusQuestForm">
+            <!-- Personal Info Section -->
+            <div class="form-section">
+              <h3 class="section-title">👤 Personal Information</h3>
+              <div class="form-group">
+                <label class="form-label" for="studentName">Full Name</label>
+                <input class="form-input" type="text" id="studentName" name="studentName" required minlength="3">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="studentId">Student ID</label>
+                <input class="form-input" type="text" id="studentId" name="studentId" required pattern="[A-Z]{2}\d{4}">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="emailCampus">Campus Email</label>
+                <input class="form-input" type="email" id="emailCampus" name="emailCampus" required>
+              </div>
+            </div>
+
+            <!-- Academic Section -->
+            <div class="form-section">
+              <h3 class="section-title">🎓 Academic Details</h3>
+              <div class="form-group">
+                <label class="form-label" for="currentGPA">Current GPA</label>
+                <input class="form-input" type="number" id="currentGPA" name="currentGPA" min="0" max="4.0" step="0.01">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="yearOfStudy">Year of Study</label>
+                <select class="form-select" id="yearOfStudy" name="yearOfStudy" required>
+                  <option value="">Select year...</option>
+                  <option value="freshman">Freshman (Year 1)</option>
+                  <option value="sophomore">Sophomore (Year 2)</option>
+                  <option value="junior">Junior (Year 3)</option>
+                  <option value="senior">Senior (Year 4)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="creditsCompleted">Credits Completed</label>
+                <input class="form-input" type="number" id="creditsCompleted" name="creditsCompleted" min="0" max="150">
+              </div>
+            </div>
+
+            <!-- Course Selection -->
+            <div class="form-section">
+              <h3 class="section-title">📖 Course Selection (Select 4-6)</h3>
+              <div class="checkbox-group">
+                <label class="checkbox-item">
+                  <input type="checkbox" name="courses" value="cs101" id="cs101">
+                  <span>CS101: Intro to Programming</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="courses" value="math202" id="math202">
+                  <span>MATH202: Calculus II</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="courses" value="eng301" id="eng301">
+                  <span>ENG301: Technical Writing</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="courses" value="phys102" id="phys102">
+                  <span>PHYS102: Physics I</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="courses" value="hist205" id="hist205">
+                  <span>HIST205: Modern History</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="courses" value="art110" id="art110">
+                  <span>ART110: Digital Design</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Extracurriculars & Statement -->
+            <div class="form-section">
+              <h3 class="section-title">🏛️ Extracurricular Activities</h3>
+              <div class="form-group">
+                <label class="form-label" for="clubs">Clubs/Organizations (comma-separated)</label>
+                <input class="form-input" type="text" id="clubs" name="clubs" placeholder="Debate Club, Robotics, etc.">
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="semesterGoals">Semester Goals (200+ words)</label>
+                <textarea class="form-textarea" id="semesterGoals" name="semesterGoals" rows="6" minlength="200"></textarea>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                🎯 Submit Registration
+              </button>
+              <button type="reset" class="btn btn-secondary" id="resetForm">
+                🔄 Reset Form
+              </button>
+            </div>
+          </form>
+
+          <!-- Response Panel -->
+          <div id="campusResponse" class="response-panel">
+            <div id="responseContent"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // BUG #2: Global scope pollution with multiple globals
+    window.campusForm = document.getElementById('campusQuestForm');
+    window.campusStats = {
+      submissions: 0,
+      successes: 0,
+      totalGPA: 0,
+      gpaCount: 0
+    };
+
+    // BUG #3: Triple event listener attachment (catastrophic race condition)
+    campusForm.addEventListener('submit', handleCampusRegistration);
+    campusForm.addEventListener('submit', handleCampusRegistration);
+    campusForm.addEventListener('submit', handleCampusRegistration);
+
+    // BUG #4: Reset button listener overrides form reset incorrectly
+    document.getElementById('resetForm').addEventListener('click', function(e) {
+      e.preventDefault();
+      campusForm.reset(); // Works but interferes with validation state
+      hideResponse();
+    });
+
+    function handleCampusRegistration(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+      
+      // BUG #5: Critical validation gaps - courses & GPA ignored
+      if (!data.studentName?.trim() || !data.emailCampus || !data.yearOfStudy) {
+        showCampusResponse('❌ Complete all required personal and academic fields first.', 'error');
+        return;
+      }
+
+      // Parse courses (but validation broken)
+      data.selectedCourses = Array.from(document.querySelectorAll('input[name="courses"]:checked'))
+        .map(cb => cb.value);
+      
+      // BUG #6: GPA parsing without bounds checking causes NaN
+      const gpa = parseFloat(data.currentGPA);
+      
+      if (isNaN(gpa) || gpa < 0 || gpa > 4.0) {
+        showCampusResponse('⚠️ Please enter a valid GPA (0.0 - 4.0).', 'error');
+        return;
+      }
+
+      // Complex async processing with race conditions
+      processCampusRegistration(data)
+        .then((result) => {
+          campusStats.submissions++;
+          if (result.success) {
+            campusStats.successes++;
+            campusStats.totalGPA += gpa;
+            campusStats.gpaCount++;
+            updateCampusStats();
+            e.target.reset();
+            showCampusResponse(
+              `🎉 Welcome to campus, ${data.studentName}! ` +
+              `Registration confirmed for ${data.yearOfStudy}. ` +
+              `GPA recorded: ${gpa.toFixed(2)}.`,
+              'success'
+            );
+          } else {
+            showCampusResponse(result.message || 'Registration validation failed.', 'error');
+          }
+        })
+        .catch(() => {
+          showCampusResponse('🌐 Campus server overloaded. Try during off-peak hours (midnight-6AM).', 'error');
+        });
+    }
+
+    async function processCampusRegistration(data) {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          // BUG #7: 40% failure rate + broken course count validation
+          const courseCount = data.selectedCourses?.length || 0;
+          if (courseCount < 4 || courseCount > 6 || data.semesterGoals?.length < 200) {
+            resolve({ 
+              success: false, 
+              message: `Course selection invalid (${courseCount}/4-6 required). Goals: ${data.semesterGoals?.length || 0}/200+ words.` 
+            });
+          } else if (Math.random() < 0.4) {
+            reject(new Error('Server error'));
+          } else {
+            resolve({ success: true });
+          }
+        }, 2000 + Math.random() * 3000);
+      });
+    }
+
+    function showCampusResponse(message, type) {
+      const responseEl = document.getElementById('campusResponse');
+      const contentEl = document.getElementById('responseContent');
+      contentEl.innerHTML = message;
+      responseEl.className = `response-panel response-${type}`;
+      responseEl.style.display = 'block';
+      
+      // BUG #8: Never auto-dismisses - permanent UI blockage
+    }
+
+    function hideResponse() {
+      document.getElementById('campusResponse').style.display = 'none';
+    }
+
+    function updateCampusStats() {
+      document.getElementById('campusSubmissions').textContent = campusStats.submissions;
+      const rate = campusStats.submissions > 0 ? 
+        Math.round((campusStats.successes / campusStats.submissions) * 100) : 0;
+      document.getElementById('successRate').textContent = rate + '%';
+      
+      const avgGPA = campusStats.gpaCount > 0 ? 
+        (campusStats.totalGPA / campusStats.gpaCount).toFixed(2) : '0.00';
+      document.getElementById('avgGPA').textContent = avgGPA;
+    }
+
+    // BUG #9: Dead validation functions never called
+    function validateStudentID(id) {
+      return /^[A-Z]{2}\d{4}$/.test(id);
+    }
+
+    function validateCourses(courses) {
+      return courses.length >= 4 && courses.length <= 6;
+    }
+
+    // BUG #10: DOMContentLoaded too late + console spam
+    document.addEventListener('DOMContentLoaded', () => {
+      console.group('CampusQuest Debug Challenge');
+      console.log('🔍 10 bugs deployed. Start debugging!');
+      console.log('💡 Check: globals, listeners, validation, async, memory...');
+      console.groupEnd();
+      updateCampusStats();
+    });
+
+    // Global override pollution
+    window.handleCampusRegistration = handleCampusRegistration;
+  </script>
+</body>
+</html>
+
+
